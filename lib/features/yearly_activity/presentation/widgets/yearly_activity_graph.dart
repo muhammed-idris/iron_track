@@ -1,11 +1,10 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:gap/gap.dart';
 import 'package:iron_track/core/theme/theme_context.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../domain/entities/daily_activity.dart';
 import 'activity_day_cell.dart';
-import 'activity_month_labels.dart';
 
-/// Full contribution graph grid organized into weekly columns with month headers and weekday labels.
+/// Contribution heatmap grid grouped into spaced monthly blocks (Jan–Dec).
 class YearlyActivityGraph extends StatelessWidget {
   const YearlyActivityGraph({
     super.key,
@@ -14,6 +13,7 @@ class YearlyActivityGraph extends StatelessWidget {
     this.isExpanded = false,
     this.cellSize = 11.5,
     this.cellSpacing = 3.0,
+    this.monthSpacing = 12.0,
   });
 
   final int year;
@@ -21,101 +21,83 @@ class YearlyActivityGraph extends StatelessWidget {
   final bool isExpanded;
   final double cellSize;
   final double cellSpacing;
+  final double monthSpacing;
 
   double get _columnWidth => cellSize + cellSpacing;
 
-  static const _weekdayLabels = ['', 'Mon', '', 'Wed', '', 'Fri', ''];
+  static const _monthNames = [
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec',
+  ];
 
   @override
   Widget build(BuildContext context) {
     final glass = context.glass;
-    final firstDayOfYear = DateTime(year, 1, 1);
-    final lastDayOfYear = DateTime(year, 12, 31);
-    final daysInYear = lastDayOfYear.difference(firstDayOfYear).inDays + 1;
+    final labelStyle = context.text.overline.copyWith(
+      color: glass.hintText,
+      fontSize: 9,
+      fontWeight: FontWeight.w600,
+    );
 
-    // Sunday = 0, Mon = 1, ..., Sat = 6
-    final startWeekdayOffset = firstDayOfYear.weekday % 7;
-    final totalColumns = ((startWeekdayOffset + daysInYear) / 7).ceil();
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (var month = 1; month <= 12; month++) ...[
+            if (month > 1) SizedBox(width: monthSpacing),
+            _buildMonthBlock(month, labelStyle),
+          ],
+        ],
+      ),
+    );
+  }
 
-    // Map each cell to a date
-    final List<List<DateTime?>> weekColumns = List.generate(
-      totalColumns,
+  Widget _buildMonthBlock(int month, TextStyle labelStyle) {
+    final firstDay = DateTime(year, month, 1);
+    final daysInMonth = DateTime(year, month + 1, 0).day;
+    final startOffset = firstDay.weekday % 7;
+    final columnCount = ((startOffset + daysInMonth) / 7).ceil();
+
+    final columns = List.generate(
+      columnCount,
       (_) => List<DateTime?>.filled(7, null),
     );
 
-    for (var i = 0; i < daysInYear; i++) {
-      final date = DateTime(year, 1, 1).add(Duration(days: i));
-      final cellIndex = startWeekdayOffset + i;
-      final col = cellIndex ~/ 7;
-      final row = cellIndex % 7;
-      if (col < totalColumns) {
-        weekColumns[col][row] = DateTime(year, date.month, date.day);
-      }
+    for (var day = 1; day <= daysInMonth; day++) {
+      final index = startOffset + (day - 1);
+      columns[index ~/ 7][index % 7] = DateTime(year, month, day);
     }
 
-    Widget graphContent = Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        // Weekday labels (Sun - Sat)
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        SizedBox(
+          height: 15,
+          child: Text(_monthNames[month - 1], style: labelStyle),
+        ),
+        const Gap(4),
+        Row(
           children: [
-            const SizedBox(height: 20), // Height offset for month header row
-            for (var row = 0; row < 7; row++) ...[
-              SizedBox(
-                height: _columnWidth,
-                child: Center(
-                  child: Text(
-                    _weekdayLabels[row],
-                    style: context.text.overline.copyWith(
-                      color: glass.hintText,
-                      fontSize: 9,
-                    ),
-                  ),
-                ),
+            for (var col = 0; col < columnCount; col++)
+              Column(
+                children: [
+                  for (var row = 0; row < 7; row++)
+                    _buildCell(columns[col][row]),
+                ],
               ),
-            ],
           ],
         ),
-        const Gap(6),
-        // Graph grid area
-        Expanded(
-          child: SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            physics: const BouncingScrollPhysics(),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                ActivityMonthLabels(
-                  year: year,
-                  columnWidth: _columnWidth,
-                  startWeekdayOffset: startWeekdayOffset,
-                ),
-                const Gap(4),
-                Row(
-                  children: [
-                    for (var col = 0; col < totalColumns; col++) ...[
-                      Column(
-                        children: [
-                          for (var row = 0; row < 7; row++) ...[
-                            _buildCell(weekColumns[col][row]),
-                          ],
-                        ],
-                      ),
-                    ],
-                  ],
-                ),
-              ],
-            ),
-          ),
-        ),
-      ],
-    );
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        graphContent,
       ],
     );
   }
@@ -124,10 +106,9 @@ class YearlyActivityGraph extends StatelessWidget {
     if (date == null) {
       return SizedBox(width: _columnWidth, height: _columnWidth);
     }
-    final activity = activityMap[date];
     return ActivityDayCell(
       date: date,
-      activity: activity,
+      activity: activityMap[date],
       size: cellSize,
       spacing: cellSpacing,
     );

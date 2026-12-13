@@ -1,7 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:iron_track/core/theme/theme_context.dart';
 
-/// Animated background wrapper that smoothly transitions theme background colors across light and dark modes.
+/// Lightweight background wrapper driven directly by [MaterialApp]'s built-in
+/// [AnimatedTheme] interpolation (avoiding double-animation overhead).
 class CustomGlassBackground extends StatelessWidget {
   final Widget child;
 
@@ -12,19 +13,9 @@ class CustomGlassBackground extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final glass = context.glass;
-
-    return Stack(
-      children: [
-        Positioned.fill(
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 300),
-            curve: Curves.easeInOut,
-            color: glass.backGround,
-          ),
-        ),
-        Positioned.fill(child: child),
-      ],
+    return ColoredBox(
+      color: context.glass.backGround,
+      child: child,
     );
   }
 }

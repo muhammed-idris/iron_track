@@ -1,19 +1,56 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart'
+    show CupertinoAlertDialog, CupertinoDialogAction;
 import 'package:flutter/services.dart';
 import 'package:gap/gap.dart';
 import 'package:iron_track/core/theme/theme_context.dart';
 import 'package:iron_track/shared/containers/gradient_container.dart';
 import 'package:iron_track/shared/customs/custom_btn.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../core/constants/colors_manager.dart';
+
 Future<bool?> showDeleteConfirmationDialog(
   BuildContext context, {
   required String itemName,
   String title = 'Delete Item?',
 }) {
-  return showDialog<bool>(
+  final platform = Theme.of(context).platform;
+  final isCupertino =
+      platform == TargetPlatform.iOS || platform == TargetPlatform.macOS;
+
+  return showAdaptiveDialog<bool>(
     context: context,
     barrierColor: Colors.black.withValues(alpha: 0.65),
     builder: (dialogContext) {
+      if (isCupertino) {
+        return CupertinoAlertDialog(
+          title: Text(title),
+          content: Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Text(
+              "$itemName will be permanently removed. This can't be undone.",
+            ),
+          ),
+          actions: [
+            CupertinoDialogAction(
+              isDefaultAction: true,
+              onPressed: () {
+                HapticFeedback.lightImpact();
+                Navigator.pop(dialogContext, false);
+              },
+              child: const Text('Cancel'),
+            ),
+            CupertinoDialogAction(
+              isDestructiveAction: true,
+              onPressed: () {
+                HapticFeedback.heavyImpact();
+                Navigator.pop(dialogContext, true);
+              },
+              child: const Text('Delete'),
+            ),
+          ],
+        );
+      }
+
       final size = MediaQuery.sizeOf(dialogContext);
       final width = size.width;
       final height = size.height;
@@ -22,7 +59,7 @@ Future<bool?> showDeleteConfirmationDialog(
       return Dialog(
         backgroundColor: glass.dialogBackground,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(20),
         ),
         child: Padding(
           padding: const EdgeInsets.fromLTRB(20, 22, 20, 20),
@@ -47,7 +84,7 @@ Future<bool?> showDeleteConfirmationDialog(
               Gap(height * 0.035),
               Text(
                 title,
-                style: context.text.headline2.copyWith(
+                style: dialogContext.text.headline2.copyWith(
                   color: glass.textPrimary,
                 ),
               ),
@@ -55,7 +92,7 @@ Future<bool?> showDeleteConfirmationDialog(
               Text(
                 "$itemName will be permanently removed. This can't be undone.",
                 textAlign: TextAlign.center,
-                style: context.text.subtitle.copyWith(
+                style: dialogContext.text.subtitle.copyWith(
                   color: glass.textMuted,
                   height: 1.4,
                 ),

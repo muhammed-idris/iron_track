@@ -30,9 +30,7 @@ class ExerciseSetList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return CustomScrollView(
-      physics: const BouncingScrollPhysics(
-        parent: AlwaysScrollableScrollPhysics(),
-      ),
+      physics: const AlwaysScrollableScrollPhysics(),
       slivers: [
         if (entries.isEmpty)
           SliverFillRemaining(

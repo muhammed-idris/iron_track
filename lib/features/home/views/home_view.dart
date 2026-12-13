@@ -25,7 +25,6 @@ class HomeViewState extends State<HomeView> {
   bool isLoading = true;
   double _cachedVolume = 0;
   int _cachedSets = 0;
-  Set<DateTime> _trainedDates = const {};
   int _refreshCount = 0;
 
   @override
@@ -51,33 +50,8 @@ class HomeViewState extends State<HomeView> {
 
     int totalWeekSets = 0;
     double totalVolume = 0;
-    final now = DateTime.now();
-    final activeDates = <DateTime>{
-      DateTime(now.year, now.month, 3),
-      DateTime(now.year, now.month, 5),
-      DateTime(now.year, now.month, 12),
-    };
-
-    const dayToWeekday = {
-      'Sun': DateTime.sunday,
-      'Mon': DateTime.monday,
-      'Tue': DateTime.tuesday,
-      'Wed': DateTime.wednesday,
-      'Thu': DateTime.thursday,
-      'Fri': DateTime.friday,
-      'Sat': DateTime.saturday,
-    };
 
     for (final workout in workouts) {
-      if (workout.exercises.isNotEmpty && workout.weekday != null) {
-        final targetWeekday = dayToWeekday[workout.weekday!];
-        if (targetWeekday != null) {
-          final diff = targetWeekday - now.weekday;
-          final d = now.add(Duration(days: diff));
-          activeDates.add(DateTime(d.year, d.month, d.day));
-        }
-      }
-
       for (final exercise in workout.exercises) {
         final exerciseSets = exercise.setsCount ?? 0;
         final exerciseReps = exercise.reps ?? 0;
@@ -92,7 +66,6 @@ class HomeViewState extends State<HomeView> {
       weekWorkouts = workouts;
       _cachedVolume = totalVolume / 10;
       _cachedSets = totalWeekSets;
-      _trainedDates = activeDates;
       isLoading = false;
     });
   }
@@ -112,20 +85,19 @@ class HomeViewState extends State<HomeView> {
 
     return Scaffold(
       appBar: const HomeAppBar(title: 'Muhammed'),
-      body: RefreshIndicator(
+      body: RefreshIndicator.adaptive(
         onRefresh: _onRefresh,
         color: AppColor.primary,
         backgroundColor: glass.dialogBackground,
         displacement: 40,
         child: CustomScrollView(
-          physics: const BouncingScrollPhysics(
-            parent: AlwaysScrollableScrollPhysics(),
-          ),
+          physics: const AlwaysScrollableScrollPhysics(),
           slivers: [
             SliverPadding(
               padding: EdgeInsets.only(
                 left: width * 0.04,
                 right: width * 0.04,
+                top:  height * 0.01
               ),
               sliver: SliverList(
                 delegate: SliverChildListDelegate([

@@ -88,11 +88,10 @@ class ContinueWithButton extends StatelessWidget {
     return Row(
       children: [
         Expanded(
-          child: ElevatedButton.icon(
-            style: ElevatedButton.styleFrom(
+          child: FilledButton.tonalIcon(
+            style: FilledButton.styleFrom(
               backgroundColor: glass.copyColor,
-              foregroundColor: glass.shadowColor,
-              elevation: 10,
+              foregroundColor: glass.dividerColor,
             ),
             onPressed: () {
               AppSnackBar.comingSoon(
@@ -115,11 +114,10 @@ class ContinueWithButton extends StatelessWidget {
         ),
         Gap(width * 0.02),
         Expanded(
-          child: ElevatedButton.icon(
-            style: ElevatedButton.styleFrom(
+          child: FilledButton.tonalIcon(
+            style: FilledButton.styleFrom(
               backgroundColor: glass.copyColor,
-              foregroundColor: glass.shadowColor,
-              elevation: 10,
+              foregroundColor: glass.dividerColor,
             ),
             onPressed: () {
               AppSnackBar.comingSoon(

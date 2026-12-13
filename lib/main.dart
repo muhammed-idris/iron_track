@@ -31,6 +31,10 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
+  static final ScrollBehavior _scrollBehavior =
+      const MaterialScrollBehavior().copyWith(scrollbars: false);
+  static final List<NavigatorObserver> _navigatorObservers = [routeObserver];
+
   late final ThemeController _themeController;
 
   @override
@@ -52,20 +56,18 @@ class _MyAppState extends State<MyApp> {
       child: ListenableBuilder(
         listenable: _themeController,
         builder: (context, _) {
-          final isDark = _themeController.isDark;
-
           return MaterialApp(
-            scrollBehavior: const MaterialScrollBehavior().copyWith(
-              scrollbars: false,
-            ),
+            scrollBehavior: _scrollBehavior,
             title: 'Iron Track',
             debugShowCheckedModeBanner: false,
             theme: AppTheme.lightTheme,
             darkTheme: AppTheme.darkTheme,
             themeMode: _themeController.themeMode,
-            navigatorObservers: [routeObserver],
+            themeAnimationDuration: Duration.zero,
+            navigatorObservers: _navigatorObservers,
             home: const SplashScreen(),
             builder: (context, child) {
+              final isDark = _themeController.isDarkModeActive(context);
               return AnnotatedRegion<SystemUiOverlayStyle>(
                 value: SystemUiOverlayStyle(
                   statusBarColor: Colors.transparent,

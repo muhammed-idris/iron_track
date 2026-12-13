@@ -23,13 +23,11 @@ class _AddExerciseScreenState extends State<AddExerciseScreen> {
   @override
   Widget build(BuildContext context) {
     final glass = context.glass;
-    final height = MediaQuery.of(context).size.height;
-    final width = MediaQuery.of(context).size.width;
 
     return GestureDetector(
       onTap: () => FocusScope.of(context).unfocus(),
       child: Scaffold(
-        appBar: AddExeAppBar(appBarTitle: "Add Exercise"),
+        appBar: const AddExeAppBar(appBarTitle: "Add Exercise"),
         backgroundColor: glass.backGround,
         body: SafeArea(
           child: SingleChildScrollView(

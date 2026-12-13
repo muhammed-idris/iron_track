@@ -18,7 +18,6 @@ class LogAppBar extends StatefulWidget implements PreferredSizeWidget {
 class _LogAppBarState extends State<LogAppBar> {
   @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.of(context).size.width;
     final glass = context.glass;
 
     return AppBar(

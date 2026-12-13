@@ -34,7 +34,6 @@ class AuthScaffold extends StatelessWidget {
                     child: SingleChildScrollView(
                       keyboardDismissBehavior:
                           ScrollViewKeyboardDismissBehavior.onDrag,
-                      physics: const BouncingScrollPhysics(),
                       padding: EdgeInsets.fromLTRB(
                         _horizontalPadding,
                         showBack ? 8 : 28,
@@ -107,7 +106,7 @@ class _BackBar extends StatelessWidget {
                 width: 40,
                 height: 40,
                 child: Icon(
-                  Icons.arrow_back_ios_new_rounded,
+                  Icons.adaptive.arrow_back,
                   size: 16,
                   color: glass.hintText,
                 ),

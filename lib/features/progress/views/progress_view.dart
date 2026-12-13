@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:gap/gap.dart';
-import 'package:iron_track/core/theme/theme_context.dart';
+
 import 'package:iron_track/features/progress/views/alltime_page.dart';
 import 'package:iron_track/features/progress/views/month_page.dart';
 import 'package:iron_track/features/progress/views/week_page.dart';
@@ -48,7 +48,6 @@ class _ProgViewState extends State<ProgView> {
 
   @override
   Widget build(BuildContext context) {
-    final glass = context.glass;
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
 
@@ -71,20 +70,20 @@ class _ProgViewState extends State<ProgView> {
             Gap(height * 0.025),
             Expanded(
               child: PageView(
-                physics: NeverScrollableScrollPhysics(),
+                physics: const NeverScrollableScrollPhysics(),
                 controller: _pageController,
-                children: [WeekPage(), MonthPage(), AllTimePage()],
-              )
+                children: const [WeekPage(), MonthPage(), AllTimePage()],
+              ),
             ),
           ],
         ),
       ).slideUp(
-      delay: 10.ms,
-      duration: 700.ms,
-      curve: Curves.easeInOut,
-      begin: 0.009,
-      end: 0.0,
-    ),
+        delay: 10.ms,
+        duration: 700.ms,
+        curve: Curves.easeInOut,
+        begin: 0.009,
+        end: 0.0,
+      ),
     );
   }
 }

@@ -65,7 +65,7 @@ class _YearlyActivityCardState extends State<YearlyActivityCard> {
 
         return CustomGlassCard(
           margin: EdgeInsets.zero,
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(15),
           borderRadius: 20,
           borderGradient: LinearGradient(
             begin: Alignment.topCenter,
@@ -101,9 +101,11 @@ class _YearlyActivityCardState extends State<YearlyActivityCard> {
                           child: SizedBox(
                             height: 24,
                             width: 24,
-                            child: CircularProgressIndicator(
+                            child: CircularProgressIndicator.adaptive(
                               strokeWidth: 2.5,
-                              color: AppColor.primary,
+                              valueColor: AlwaysStoppedAnimation<Color>(
+                                AppColor.primary,
+                              ),
                             ),
                           ),
                         ),
@@ -111,7 +113,7 @@ class _YearlyActivityCardState extends State<YearlyActivityCard> {
                     : Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Gap(14),
+                          const Gap(10),
                           YearlyActivityGraph(
                             year: data.year,
                             activityMap: data.activityMap,

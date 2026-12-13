@@ -21,7 +21,6 @@ class LevelsView extends StatelessWidget {
     return Scaffold(
       appBar: const WorkoutAppBar(appBarTitle: 'All Levels'),
       body: ListView.builder(
-        physics: const BouncingScrollPhysics(),
         padding: EdgeInsets.symmetric(
           horizontal: width * 0.04,
           vertical: height * 0.02,

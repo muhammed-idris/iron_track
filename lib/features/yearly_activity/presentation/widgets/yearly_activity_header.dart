@@ -44,12 +44,10 @@ class YearlyActivityHeader extends StatelessWidget {
               width: 1,
             ),
           ),
-          child: const Center(
-            child: FaIcon(
-              FontAwesomeIcons.calendarCheck,
-              size: 16,
-              color: AppColor.primary,
-            ),
+          child:  Center(
+            child:  Icon(Icons.grid_view_rounded,
+              color: glass.textMuted,
+            )
           ),
         ),
         const Gap(10),

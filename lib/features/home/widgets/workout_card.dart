@@ -88,7 +88,7 @@ class _WorkoutCardState extends State<WorkoutCard> {
                   widget.workout.title,
                   style: context.text.headline1.copyWith(
                     color: glass.textPrimary,
-                    fontSize: 20,
+                    fontSize: 25,
                   ),
                   overflow: TextOverflow.ellipsis,
                 ),

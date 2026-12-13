@@ -35,7 +35,6 @@ class _CaloriesViewState extends State<CaloriesView> {
       appBar: CaloriesAppBar(title: "Calories"),
       body: SafeArea(
         child: SingleChildScrollView(
-          physics: const BouncingScrollPhysics(),
           padding: EdgeInsets.only(
             left: width * 0.04,
             right: width * 0.04,

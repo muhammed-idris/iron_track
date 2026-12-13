@@ -51,7 +51,6 @@ class ExerciseTitleHeader extends StatelessWidget {
                 const Gap(4),
                 SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
-                  physics: const BouncingScrollPhysics(),
                   child: Text(
                     title.toUpperCase(),
                     maxLines: 1,

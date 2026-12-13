@@ -3,7 +3,7 @@ import 'package:iron_track/core/constants/colors_manager.dart';
 import 'package:iron_track/core/theme/theme_context.dart';
 import '../../domain/entities/daily_activity.dart';
 
-/// Single square cell representing daily workout activity intensity (Levels 0 to 4).
+/// Single square cell representing whether a workout occurred on a given day.
 class ActivityDayCell extends StatelessWidget {
   const ActivityDayCell({
     super.key,
@@ -18,25 +18,12 @@ class ActivityDayCell extends StatelessWidget {
   final double size;
   final double spacing;
 
-  Color _getIntensityColor(BuildContext context, int intensity) {
-    final glass = context.glass;
-    final isDark = context.isDarkTheme;
+  Color _getCellColor(BuildContext context, bool isActive) {
+    if (isActive) return AppColor.primary;
 
-    switch (intensity) {
-      case 1:
-        return const Color(0xFF5E0B1B); // Low activity: subtle red
-      case 2:
-        return const Color(0xFF9E0C26); // Moderate activity: medium red
-      case 3:
-        return const Color(0xFFD60A30); // High activity: bright red
-      case 4:
-        return AppColor.primary; // Very high activity: strongest red #E8002D
-      case 0:
-      default:
-        return isDark
-            ? glass.mutedBorder.withValues(alpha: 0.25)
-            : Colors.grey.shade300;
-    }
+    return context.isDarkTheme
+        ? context.glass.mutedBorder.withValues(alpha: 0.25)
+        : Colors.grey.shade300;
   }
 
   String _formatTooltip() {
@@ -50,8 +37,8 @@ class ActivityDayCell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final intensity = activity?.intensity ?? 0;
-    final color = _getIntensityColor(context, intensity);
+    final isActive = activity?.hasActivity ?? false;
+    final color = _getCellColor(context, isActive);
 
     final cell = Container(
       width: size,
@@ -60,14 +47,14 @@ class ActivityDayCell extends StatelessWidget {
       decoration: BoxDecoration(
         color: color,
         borderRadius: BorderRadius.circular(2.5),
-        boxShadow: intensity == 4
+        boxShadow: isActive
             ? [
-                BoxShadow(
-                  color: AppColor.primary.withValues(alpha: 0.4),
-                  blurRadius: 3,
-                  spreadRadius: 0.5,
-                ),
-              ]
+          BoxShadow(
+            color: AppColor.primary.withValues(alpha: 0.4),
+            blurRadius: 3,
+            spreadRadius: 0.5,
+          ),
+        ]
             : null,
       ),
     );

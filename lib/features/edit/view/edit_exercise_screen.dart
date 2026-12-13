@@ -1,4 +1,3 @@
-import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:iron_track/core/theme/theme_context.dart';
 import 'package:iron_track/features/home/data/exercise_model.dart';
@@ -266,9 +265,9 @@ class _EditExerciseScreenState extends State<EditExerciseScreen> {
             Expanded(
               child: _loadingSetEntries
                   ? const Center(
-                child: CupertinoActivityIndicator(
-                  color: AppColor.primary,
-                  radius: 15,
+                child: CircularProgressIndicator.adaptive(
+                  strokeWidth: 2.5,
+                  valueColor: AlwaysStoppedAnimation<Color>(AppColor.primary),
                 ),
               )
                   : ExerciseSetList(

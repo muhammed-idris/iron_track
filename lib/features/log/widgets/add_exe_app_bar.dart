@@ -52,7 +52,7 @@ class AddExeAppBar extends StatelessWidget implements PreferredSizeWidget {
                 borderColors: glass.borderColors,
                 child: Center(
                   child: Icon(
-                    Icons.arrow_back_ios_new_rounded,
+                    Icons.adaptive.arrow_back,
                     color: glass.copyColor,
                     size: 17,
                   ),

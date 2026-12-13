@@ -93,23 +93,23 @@ class _RootScreenState extends State<RootScreen> {
             onDestinationSelected: _onItemTapped,
             destinations: const [
               NavigationDestination(
-                icon: Icon(Icons.home_rounded),
+                icon: Icon(Icons.home_rounded, size: 23),
                 label: 'Home',
               ),
               NavigationDestination(
-                icon: FaIcon(FontAwesomeIcons.dumbbell, size: 20),
+                icon: FaIcon(FontAwesomeIcons.dumbbell, size: 19),
                 label: 'Workout',
               ),
               NavigationDestination(
-                icon: Icon(Icons.local_fire_department),
+                icon: Icon(Icons.local_fire_department, size: 23),
                 label: 'Calories',
               ),
               NavigationDestination(
-                icon: Icon(Icons.show_chart),
-                label: 'Progress',
+                icon: Icon(Icons.show_chart, size: 23),
+                label: 'Coaching',
               ),
               NavigationDestination(
-                icon: Icon(Icons.person),
+                icon: Icon(Icons.person, size: 23),
                 label: 'Profile',
               ),
             ],

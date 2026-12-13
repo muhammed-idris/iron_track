@@ -119,7 +119,6 @@ class LogViewState extends State<LogView> {
         appBar: const LogAppBar(title: 'Workout'),
         body: CustomScrollView(
           scrollCacheExtent: const ScrollCacheExtent.pixels(600),
-          physics: const BouncingScrollPhysics(),
           slivers: [
             SliverPadding(
               padding: EdgeInsets.only(

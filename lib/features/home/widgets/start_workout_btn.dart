@@ -5,6 +5,8 @@ import '../../../core/constants/colors_manager.dart';
 import '../../../core/theme/theme_context.dart';
 import '../../../shared/containers/crystal_container.dart';
 import '../../log/views/log_view.dart';
+import '../../log/widgets/workout_refresh_notifier.dart';
+import '../../yearly_activity/data/repositories/yearly_activity_repository.dart';
 import '../data/workout_model.dart';
 
 class StartWorkoutButton extends StatefulWidget {
@@ -38,6 +40,9 @@ class StartWorkoutButtonState extends State<StartWorkoutButton> {
       onTapUp: (_) => _setPressed(false),
       onTapCancel: () => _setPressed(false),
       onTap: () {
+        YearlyActivityRepository.recordWorkoutDay().then((added) {
+          if (added) workoutRefreshNotifier.bump();
+        });
         Navigator.push(
           context,
           MaterialPageRoute(

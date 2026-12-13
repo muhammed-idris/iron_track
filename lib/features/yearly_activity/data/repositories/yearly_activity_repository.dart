@@ -1,13 +1,27 @@
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite/sqflite.dart';
 import '../../../../features/home/logic/iron_track_helper.dart';
 import '../models/daily_activity_model.dart';
 
 /// Repository for querying local workout database and generating yearly activity data.
 class YearlyActivityRepository {
+  static const String _startedDatesKey = 'started_workout_dates';
+
   final Future<Database> Function() _getDatabase;
 
   YearlyActivityRepository({Future<Database> Function()? getDatabase})
       : _getDatabase = getDatabase ?? (() => IronTrackHelper.database);
+
+  /// Records [date] (defaults to today, normalized to YYYY-MM-DD) once per day.
+  /// Returns true if newly recorded, false if already marked today.
+  static Future<bool> recordWorkoutDay([DateTime? date]) async {
+    final prefs = await SharedPreferences.getInstance();
+    final dates = (prefs.getStringList(_startedDatesKey) ?? const []).toSet();
+    final key = formatDateKey(normalizeDate(date ?? DateTime.now()));
+    if (!dates.add(key)) return false;
+    await prefs.setStringList(_startedDatesKey, dates.toList());
+    return true;
+  }
 
   /// Cache for year data to prevent redundant database queries.
   final Map<int, Map<DateTime, DailyActivityModel>> _yearCache = {};
@@ -46,6 +60,9 @@ class YearlyActivityRepository {
     }
 
     final db = await _getDatabase();
+    final prefs = await SharedPreferences.getInstance();
+    final startedDates =
+        (prefs.getStringList(_startedDatesKey) ?? const []).toSet();
 
     // Query all exercises with valid non-empty date
     final rows = await db.query(
@@ -97,14 +114,21 @@ class YearlyActivityRepository {
         totalVolume += (sets + reps) * weight;
       }
 
-      int workoutCount = exercises.isNotEmpty ? 1 : 0;
+      final int workoutCount =
+          (exercises.isNotEmpty || startedDates.contains(dateKey)) ? 1 : 0;
+      final baseIntensity = DailyActivityModel.calculateIntensity(
+        totalExercises: totalExercises,
+        totalSets: totalSets,
+        totalVolume: totalVolume,
+      );
 
-      yearlyMap[normalized] = DailyActivityModel.fromRawData(
+      yearlyMap[normalized] = DailyActivityModel(
         date: normalized,
         workoutCount: workoutCount,
         totalExercises: totalExercises,
         totalSets: totalSets,
         totalVolume: totalVolume,
+        intensity: workoutCount > 0 && baseIntensity == 0 ? 1 : baseIntensity,
       );
     }
 

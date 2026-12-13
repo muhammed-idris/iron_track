@@ -64,6 +64,7 @@ class YearlyActivityController extends ChangeNotifier {
 
   /// Refresh database data when workouts update.
   Future<void> refresh() async {
+    _getYearlyActivity.repository.clearCache();
     _data = await _getYearlyActivity.execute(_selectedYear);
     notifyListeners();
   }

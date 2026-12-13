@@ -293,6 +293,8 @@ class GlassTheme extends ThemeExtension<GlassTheme> {
   @override
   GlassTheme lerp(ThemeExtension<GlassTheme>? other, double t) {
     if (other is! GlassTheme) return this;
+    if (t <= 0.0) return this;
+    if (t >= 1.0) return other;
     return GlassTheme(
       txtFieldColor: Color.lerp(txtFieldColor, other.txtFieldColor, t)!,
       levelContainer: Color.lerp(levelContainer, other.levelContainer, t)!,
@@ -357,10 +359,37 @@ class GlassTheme extends ThemeExtension<GlassTheme> {
   }
 
   static List<Color> _lerpColorList(List<Color> a, List<Color> b, double t) {
-    if (a.length != b.length) return t < 0.5 ? a : b;
-    return List.generate(
-      a.length,
-      (i) => Color.lerp(a[i], b[i], t)!,
+    if (t <= 0.0 || b.isEmpty) return a;
+    if (t >= 1.0 || a.isEmpty) return b;
+    if (a.length == b.length) {
+      return List<Color>.generate(
+        a.length,
+        (i) => Color.lerp(a[i], b[i], t)!,
+        growable: false,
+      );
+    }
+
+    final int count = a.length > b.length ? a.length : b.length;
+    return List<Color>.generate(
+      count,
+      (i) {
+        final double pos = count == 1 ? 0.0 : i / (count - 1);
+        return Color.lerp(
+          _sampleColorList(a, pos),
+          _sampleColorList(b, pos),
+          t,
+        )!;
+      },
+      growable: false,
     );
+  }
+
+  static Color _sampleColorList(List<Color> colors, double position) {
+    if (colors.length == 1) return colors.first;
+    final double scaled = position * (colors.length - 1);
+    final int lower = scaled.floor().clamp(0, colors.length - 1);
+    final int upper = scaled.ceil().clamp(0, colors.length - 1);
+    if (lower == upper) return colors[lower];
+    return Color.lerp(colors[lower], colors[upper], scaled - lower)!;
   }
 }

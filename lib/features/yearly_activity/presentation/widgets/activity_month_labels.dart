@@ -57,10 +57,9 @@ class ActivityMonthLabels extends StatelessWidget {
               left: (monthStartColumns[m] ?? 0) * columnWidth,
               child: Text(
                 _monthNames[m - 1],
-                style: context.text.overline.copyWith(
+                style: context.text.headline2.copyWith(
                   color: glass.hintText,
-                  fontSize: 10,
-                  fontWeight: FontWeight.w600,
+                  fontSize: 9,
                 ),
               ),
             ),

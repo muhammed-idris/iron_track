@@ -51,7 +51,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                 backgroundColor: GlassColors.glassDark1,
                 child: Center(
                   child: Icon(
-                    Icons.arrow_back_ios_new_rounded,
+                    Icons.adaptive.arrow_back,
                     size: 16,
                     color: glass.copyColor,
                   ),

@@ -1,17 +1,44 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart'
+    show CupertinoAlertDialog, CupertinoDialogAction;
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:gap/gap.dart';
 import 'package:iron_track/core/theme/theme_context.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../core/constants/colors_manager.dart';
 import '../../../shared/containers/gradient_container.dart';
 import '../../../shared/customs/custom_btn.dart';
 
 Future<bool?> showAddSetConfirmationDialog(BuildContext context) {
-  final glass = context.glass;
+  final platform = Theme.of(context).platform;
+  final isCupertino =
+      platform == TargetPlatform.iOS || platform == TargetPlatform.macOS;
 
-  return showDialog<bool>(
+  return showAdaptiveDialog<bool>(
     context: context,
     builder: (dialogContext) {
+      if (isCupertino) {
+        return CupertinoAlertDialog(
+          title: const Text('Add Set'),
+          content: const Padding(
+            padding: EdgeInsets.only(top: 6),
+            child: Text('Add a new set to this exercise?'),
+          ),
+          actions: [
+            CupertinoDialogAction(
+              onPressed: () => Navigator.pop(dialogContext, false),
+              child: const Text('Cancel'),
+            ),
+            CupertinoDialogAction(
+              isDefaultAction: true,
+              onPressed: () => Navigator.pop(dialogContext, true),
+              child: const Text('Add'),
+            ),
+          ],
+        );
+      }
+
+      final glass = dialogContext.glass;
+
       return Dialog(
         insetPadding: const EdgeInsets.symmetric(horizontal: 10),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
@@ -38,7 +65,7 @@ Future<bool?> showAddSetConfirmationDialog(BuildContext context) {
                     const Gap(10),
                     Text(
                       'Add Set',
-                      style: context.text.headline1.copyWith(
+                      style: dialogContext.text.headline1.copyWith(
                         color: glass.textPrimary,
                       ),
                     ),
@@ -47,7 +74,7 @@ Future<bool?> showAddSetConfirmationDialog(BuildContext context) {
                 const Gap(14),
                 Text(
                   'Add a new set to this exercise?',
-                  style: context.text.body.copyWith(color: glass.hintText),
+                  style: dialogContext.text.body.copyWith(color: glass.hintText),
                 ),
                 const Gap(28),
                 Row(
