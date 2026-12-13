@@ -3,9 +3,9 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:gap/gap.dart';
 import 'package:iron_track/core/constants/colors_manager.dart';
 import 'package:iron_track/core/theme/theme_context.dart';
-import 'package:iron_track/features/home/widgets/calendar_track_widget.dart';
 import 'package:iron_track/features/home/widgets/info_card.dart';
 import 'package:iron_track/features/home/widgets/levels_widget.dart';
+import 'package:iron_track/features/yearly_activity/presentation/widgets/yearly_activity_card.dart';
 import 'package:iron_track/shared/customs/custom_animate.dart';
 import '../../log/widgets/workout_refresh_notifier.dart';
 import '../data/workout_model.dart';
@@ -129,10 +129,8 @@ class HomeViewState extends State<HomeView> {
               ),
               sliver: SliverList(
                 delegate: SliverChildListDelegate([
-                  CalendarTrackWidget(
-                    trainedDates: _trainedDates,
-                  ).slideUp(
-                    delay: 10.ms,
+                  const YearlyActivityCard().slideUp(
+                    delay: 15.ms,
                     duration: 700.ms,
                     curve: Curves.easeInOut,
                     begin: 0.1,

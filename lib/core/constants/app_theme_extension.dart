@@ -101,7 +101,7 @@ class GlassTheme extends ThemeExtension<GlassTheme> {
     upcomingText: 'assets/images/person.png',
     weekSelector: 'assets/images/week_background.png',
     borderColors: [
-      Color(0xFF353535),
+      Color(0xFF2E2E2E),
       Color(0xFF292929),
       Color(0xFF191919),
     ],
@@ -110,7 +110,7 @@ class GlassTheme extends ThemeExtension<GlassTheme> {
     rootBackColor: GlassColors.glassDark4,
     selectedColor: AppColor.grey400,
     unSelectedColor: AppColor.grey600,
-    backGround: Color(0xFF0B0B0B),
+    backGround: Color(0xFF0D0D0D),
     exerciseBackground: [
       Color(0xFF202020),
       Color(0xFF191919),

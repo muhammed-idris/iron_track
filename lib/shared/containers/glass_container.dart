@@ -30,25 +30,29 @@ class GlassContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final glassContent = ClipRRect(
-      borderRadius: BorderRadius.circular(borderRadius),
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: blur, sigmaY: blur),
-        child: Container(
-          width: width,
-          height: height,
-          padding: padding,
-          decoration: BoxDecoration(
-            color: tint.withValues(alpha: 0.1),
-            borderRadius: BorderRadius.circular(borderRadius),
-            border: Border.all(
-              color: borderSideColor ?? Colors.transparent,
-              width: borderWidth ?? 1.2,
-            ),
-          ),
-          child: child,
+    final container = Container(
+      width: width,
+      height: height,
+      padding: padding,
+      decoration: BoxDecoration(
+        color: tint.withValues(alpha: 0.1),
+        borderRadius: BorderRadius.circular(borderRadius),
+        border: Border.all(
+          color: borderSideColor ?? Colors.transparent,
+          width: borderWidth ?? 1.2,
         ),
       ),
+      child: child,
+    );
+
+    final glassContent = ClipRRect(
+      borderRadius: BorderRadius.circular(borderRadius),
+      child: blur > 0
+          ? BackdropFilter(
+              filter: ImageFilter.blur(sigmaX: blur, sigmaY: blur),
+              child: container,
+            )
+          : container,
     );
 
     if (margin != null) {

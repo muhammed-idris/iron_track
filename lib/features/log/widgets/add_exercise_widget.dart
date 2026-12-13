@@ -33,7 +33,7 @@ class _AddExerciseWidgetState extends State<AddExerciseWidget> {
   final addRepsController = TextEditingController();
   final addWeightController = TextEditingController();
 
-  WeightUnit _unit = WeightUnit.kg;
+  final WeightUnit _unit = WeightUnit.kg;
 
   @override
   void dispose() {

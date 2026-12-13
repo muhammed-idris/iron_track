@@ -86,7 +86,7 @@ class _CaloriesViewState extends State<CaloriesView> {
                         ),
                         margin: EdgeInsets.zero,
                         backgroundColor: glass.redButton,
-                        borderRadius: 12,
+                        borderRadius: 17,
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [

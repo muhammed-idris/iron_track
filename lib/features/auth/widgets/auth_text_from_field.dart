@@ -53,7 +53,7 @@ class _AuthTextFieldState extends State<AuthTextField> {
             color: glass.hintText,
           ),
         ),
-        Gap(height * 0.01),
+        Gap(height * 0.005),
         TextFormField(
           controller: widget.controller,
           obscureText: _obscured,

@@ -1,6 +1,5 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:gap/gap.dart';
 import 'package:iron_track/core/theme/theme_context.dart';
 import 'package:iron_track/features/home/data/exercise_model.dart';
 import 'package:iron_track/shared/customs/custom_btn.dart';
@@ -13,7 +12,6 @@ import '../logic/set_helper.dart';
 import '../widget/add_set_dialog.dart';
 import '../widget/edit_list_widget.dart';
 import '../widget/edit_screen_header.dart';
-import '../widget/workout_app_bar.dart';
 
 class EditExerciseScreen extends StatefulWidget {
   const EditExerciseScreen({

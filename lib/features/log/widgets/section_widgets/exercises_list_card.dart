@@ -114,7 +114,7 @@ class _AddButtonState extends State<_AddButton> {
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
           margin: EdgeInsets.zero,
           backgroundColor: glass.redButton,
-          borderRadius: 12,
+          borderRadius: 17,
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [

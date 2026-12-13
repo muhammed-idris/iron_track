@@ -19,14 +19,14 @@ class AppTextStyles {
 
   /// Standard app bar title text style (Plus Jakarta Sans).
   TextStyle get appBar => GoogleFonts.plusJakartaSans(
-        fontSize: 20,
+        fontSize: 19,
         fontWeight: FontWeight.w600,
         color: glass.textPrimary,
       );
 
   /// Stylized, uppercase title style for prominent titles (Bebas Neue).
   TextStyle get appBarTitle => GoogleFonts.bebasNeue(
-        fontSize: 28,
+        fontSize: 27,
         fontWeight: FontWeight.w600,
         color: glass.textPrimary,
         letterSpacing: 2,
@@ -34,14 +34,14 @@ class AppTextStyles {
 
   /// Primary headline text style (Plus Jakarta Sans).
   TextStyle get headline1 => GoogleFonts.plusJakartaSans(
-        fontSize: 15,
+        fontSize: 14,
         fontWeight: FontWeight.w500,
         color: glass.textPrimary,
       );
 
   /// Secondary headline / section title text style.
   TextStyle get headline2 => GoogleFonts.plusJakartaSans(
-        fontSize: 12,
+        fontSize: 11,
         fontWeight: FontWeight.w400,
         color: glass.textPrimary,
       );
@@ -70,7 +70,7 @@ class AppTextStyles {
 
   /// Prominent numeric displays (stats, calories, reps).
   TextStyle get numbers => GoogleFonts.plusJakartaSans(
-        fontSize: 22,
+        fontSize: 21,
         fontWeight: FontWeight.w600,
         color: glass.textPrimary,
         height: 1.1,
